@@ -7,9 +7,10 @@
 #  Il sito si aggiorna da solo in circa un minuto.
 # =====================================================================
 
-# Aspetto con cui il sito si apre: "chiaro" (bianco) oppure "blueprint" (fondo blu).
-# I visitatori possono cambiarlo con il pulsante "Vista" nel piè di pagina.
-tema_predefinito: "chiaro"
+# Aspetto con cui il sito si apre:
+#   "blueprint" (fondo blu, linee bianche) · "drawing" (bianco, linee nere) · "cad" (nero, linee verdi)
+# I visitatori possono cambiarlo con il pulsante "VISTA" nella barra del menu.
+tema_predefinito: "blueprint"
 
 convegno:
   titolo: "Convegno congiunto ADM · AIAS"

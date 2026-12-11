@@ -6,6 +6,7 @@ titolo: "Home"
 ---
 {% assign c = site.data.contenuti %}
 <section class="hero">
+  {% include mesh.svg %}
   <span class="etichetta">Vista principale · scala 1:1</span>
   <h1>{{ c.convegno.titolo | replace: " · ", "&nbsp;·&nbsp;" }}</h1>
   <p>{{ c.convegno.sottotitolo }} {{ c.convegno.luogo }}, {{ c.convegno.date }}.</p>

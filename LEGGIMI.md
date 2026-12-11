@@ -38,7 +38,13 @@ Esempi:
 Se dopo una modifica il sito non si aggiorna, guarda la scheda **Actions** del repository:
 una croce rossa indica quasi sempre una virgoletta o uno spazio mancante nel file.
 
-## 3. Immagini
+## 3. Temi
+
+Il sito ha tre aspetti, che i visitatori cambiano con il pulsante **VISTA** nella barra del menu
+(la scelta viene ricordata): **Blueprint** (fondo blu), **Drawing** (bianco), **CAD** (nero e verde).
+Quello con cui il sito si apre si sceglie in `contenuti.yml` alla voce `tema_predefinito`.
+
+## 4. Immagini
 
 - **Foto della sede**: carica il file in `assets/img` (Add file › Upload files) e scrivi in `contenuti.yml`
   `foto: "assets/img/nome-file.jpg"`.
@@ -48,12 +54,12 @@ una croce rossa indica quasi sempre una virgoletta o uno spazio mancante nel fil
     - { nome: "Azienda", logo: "assets/espositori/azienda.png", link: "https://www.azienda.it" }
   ```
 
-## 4. Moduli esterni
+## 5. Moduli esterni
 
 Registrazione e invio sommari puntano a moduli esterni (Google Form, EasyChair, Indico…).
 Incolla gli indirizzi in `contenuti.yml` alla voce `link`.
 
-## 5. Dominio personalizzato (facoltativo)
+## 6. Dominio personalizzato (facoltativo)
 
 In **Settings › Pages › Custom domain** puoi usare un indirizzo tipo `convegno.associazioneadm.it`.
 Va aggiunto un record DNS (CNAME verso `TUO-NOME-UTENTE.github.io`) da chi gestisce il dominio.
