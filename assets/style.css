@@ -109,12 +109,14 @@ h1 { margin: 0; font-size: 44px; line-height: 1.1; font-weight: 300; }
 .pulsante.vuoto:hover { background: var(--ink); color: var(--paper); }
 
 .elenco { border: var(--thick); }
-.elenco .riga { display: flex; justify-content: space-between; gap: 16px; padding: 12px 16px; border-bottom: var(--thin); }
+.elenco .riga { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 12px 16px; border-bottom: var(--thin); }
+.elenco .riga > span:first-child { flex: 1 1 12em; min-width: 0; }
+.elenco .riga > span:last-child { flex: 0 0 auto; margin-left: auto; text-align: right; }
 .elenco .riga:last-child { border-bottom: 0; }
 .elenco .riga.forte { font-weight: 600; }
 .elenco .riga .mono { white-space: nowrap; }
 
-.giorni { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); border: var(--thick); }
+.giorni { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); border: var(--thick); }
 .giorno { padding: 20px; display: flex; flex-direction: column; gap: 12px; border-right: var(--thin); }
 .giorno:last-child { border-right: 0; }
 .giorno .quota { display: flex; align-items: center; gap: 8px; font: 13px var(--mono); }
@@ -122,7 +124,7 @@ h1 { margin: 0; font-size: 44px; line-height: 1.1; font-weight: 300; }
 .giorno .voce { display: flex; gap: 12px; }
 .giorno .voce .mono { font-size: 13px; color: var(--grey); padding-top: 3px; white-space: nowrap; }
 
-.aree { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); border-top: var(--thin); border-left: var(--thin); }
+.aree { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); border-top: var(--thin); border-left: var(--thin); }
 .aree div { padding: 14px 16px; border-right: var(--thin); border-bottom: var(--thin); display: flex; gap: 12px; }
 .aree .mono { font-size: 12px; color: var(--grey); padding-top: 3px; }
 
@@ -136,12 +138,12 @@ th, td { padding: 12px 16px; border: var(--thin); text-align: left; }
 th { font: 500 12px var(--mono); letter-spacing: .1em; }
 td.mono { font-family: var(--mono); }
 
-.loghi { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.loghi { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 16px; }
 .loghi a, .loghi div { aspect-ratio: 3 / 2; border: var(--thin); background: var(--tint); display: flex; align-items: center; justify-content: center; padding: 16px; font: 12px var(--mono); color: var(--grey); text-decoration: none; }
 .loghi img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
 /* ---------- piede-cartiglio ---------- */
-.piede { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: var(--thick); }
+.piede { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); border-top: var(--thick); }
 .piede .campo { padding: 14px 18px; border-right: var(--thin); }
 .piede .campo:last-child { border-right: 0; }
 .piede .etichetta { font-size: 10px; }
