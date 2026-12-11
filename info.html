@@ -2,8 +2,8 @@
 layout: default
 pagina: info
 numero: "02"
-titolo: "Info convegno"
-vista: "Dettaglio A"
+titolo: "Conference info"
+vista: "Detail A"
 ---
 {% assign c = site.data.contenuti %}
 <section class="sezione">
@@ -15,7 +15,7 @@ vista: "Dettaglio A"
       </div>
     </div>
     <div>
-      <span class="etichetta">Date importanti</span>
+      <span class="etichetta">Key dates</span>
       <div class="elenco" style="margin-top:10px">
         {% for d in c.date_importanti %}<div class="riga{% if d.evidenza %} forte{% endif %}"><span>{{ d.voce }}</span><span class="mono">{{ d.data }}</span></div>{% endfor %}
       </div>

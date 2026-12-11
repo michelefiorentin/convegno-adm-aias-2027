@@ -1,5 +1,5 @@
 {% assign c = site.data.contenuti %}<!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v={{ site.time | date: '%s' }}">
 <script>
   /* Tema: quello scelto dal visitatore, altrimenti quello predefinito in contenuti.yml */
   (function () {
@@ -43,20 +43,20 @@
           <div class="sigla">AIAS</div>
         </div>
         <div class="cartiglio">
-          <div class="campo campo-titolo"><span class="etichetta">Titolo</span><span>{{ c.convegno.titolo }}</span></div>
-          <div class="campo"><span class="etichetta">Edizione</span><span>{{ c.convegno.edizione }}</span></div>
-          <div class="campo"><span class="etichetta">Luogo</span><span>{{ c.convegno.luogo }}</span></div>
-          <div class="campo"><span class="etichetta">Sede</span><span>{{ c.convegno.sede }}</span></div>
-          <div class="campo"><span class="etichetta">Data</span><span>{{ c.convegno.date }}</span></div>
-          <div class="campo"><span class="etichetta">Scala</span><span>1:1</span></div>
+          <div class="campo campo-titolo"><span class="etichetta">Title</span><span>{{ c.convegno.titolo }}</span></div>
+          <div class="campo"><span class="etichetta">Edition</span><span>{{ c.convegno.edizione }}</span></div>
+          <div class="campo"><span class="etichetta">Scale</span><span>1:1</span></div>
+          <div class="campo"><span class="etichetta">City</span><span>{{ c.convegno.luogo }}</span></div>
+          <div class="campo campo-sede"><span class="etichetta">Venue</span><span>{{ c.convegno.sede }}</span></div>
+          <div class="campo"><span class="etichetta">Date</span><span>{{ c.convegno.date }}</span></div>
         </div>
       </a>
       <div class="barra-menu">
         <button class="menu-apri" type="button" aria-expanded="false" aria-controls="menu"><span class="numero">MENU</span><span>{{ page.numero }} · {{ page.titolo }}</span></button>
-        <nav class="menu" id="menu" aria-label="Menu principale">
+        <nav class="menu" id="menu" aria-label="Main menu">
           {% for voce in c.menu %}<a href="{{ voce.file }}"{% if voce.pagina == page.pagina %} class="attiva" aria-current="page"{% endif %}><span class="numero">{{ voce.numero }}</span><span>{{ voce.titolo }}</span></a>{% endfor %}
         </nav>
-        <button class="tema" type="button" id="tema" title="Cambia tema: Blueprint, Drawing, CAD"><span class="numero">VISTA ↻</span><span id="tema-nome">Blueprint</span></button>
+        <button class="tema" type="button" id="tema" title="Change theme: Blueprint, Drawing, CAD"><span class="numero">VIEW ↻</span><span id="tema-nome">Blueprint</span></button>
       </div>
     </header>
 
@@ -71,11 +71,11 @@
     </main>
 
     <footer class="piede">
-      <div class="campo"><span class="etichetta">Titolo</span><strong>{{ c.convegno.titolo | replace: " · ", "&nbsp;·&nbsp;" }}</strong></div>
+      <div class="campo"><span class="etichetta">Title</span><strong>{{ c.convegno.titolo | replace: " · ", "&nbsp;·&nbsp;" }}</strong></div>
       <div class="campo"><span class="etichetta">ADM</span><a href="https://www.associazioneadm.it/">associazioneadm.it</a></div>
       <div class="campo"><span class="etichetta">AIAS</span><a href="https://www.aiasnet.it/">aiasnet.it</a></div>
-      <div class="campo"><span class="etichetta">Contatti</span><span>{{ c.convegno.email }}</span></div>
-      <div class="campo"><span class="etichetta">Foglio</span><span class="mono">{{ page.numero }}/07</span></div>
+      <div class="campo"><span class="etichetta">Contact</span><span>{{ c.convegno.email }}</span></div>
+      <div class="campo"><span class="etichetta">Sheet</span><span class="mono">{{ page.numero }}/07</span></div>
     </footer>
   </div>
 </div>

@@ -7,23 +7,23 @@ titolo: "Home"
 {% assign c = site.data.contenuti %}
 <section class="hero">
   {% include mesh.svg %}
-  <span class="etichetta">Vista principale · scala 1:1</span>
+  <span class="etichetta">Main view · scale 1:1</span>
   <h1>{{ c.convegno.titolo | replace: " · ", "&nbsp;·&nbsp;" }}</h1>
   <p>{{ c.convegno.sottotitolo }} {{ c.convegno.luogo }}, {{ c.convegno.date }}.</p>
   <div class="pulsanti">
-    <a class="pulsante" href="registrazione.html">Registrati</a>
-    <a class="pulsante vuoto" href="sommari.html">Invia un sommario</a>
+    <a class="pulsante" href="registrazione.html">Register</a>
+    <a class="pulsante vuoto" href="sommari.html">Submit an abstract</a>
   </div>
 </section>
 <section class="sezione">
   <div class="colonne">
     <div style="display:flex;flex-direction:column;gap:16px">
-      <span class="etichetta">Il convegno</span>
+      <span class="etichetta">The conference</span>
       {% for p in c.info.paragrafi %}<p>{{ p }}</p>{% endfor %}
-      <p><a href="info.html">Tutte le informazioni →</a></p>
+      <p><a href="info.html">All the information →</a></p>
     </div>
     <div>
-      <span class="etichetta">Date importanti</span>
+      <span class="etichetta">Key dates</span>
       <div class="elenco" style="margin-top:10px">
         {% for d in c.date_importanti %}<div class="riga{% if d.evidenza %} forte{% endif %}"><span>{{ d.voce }}</span><span class="mono">{{ d.data }}</span></div>{% endfor %}
       </div>

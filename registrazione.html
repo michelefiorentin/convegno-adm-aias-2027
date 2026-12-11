@@ -2,19 +2,19 @@
 layout: default
 pagina: registrazione
 numero: "06"
-titolo: "Registrazione"
-vista: "Distinta"
+titolo: "Registration"
+vista: "Bill of materials"
 ---
 {% assign c = site.data.contenuti %}
 <section class="sezione">
   <div class="tabella">
     <table>
-      <thead><tr><th>POS.</th><th>QUOTA</th><th>{{ c.registrazione.colonna_1 }}</th><th>{{ c.registrazione.colonna_2 }}</th></tr></thead>
+      <thead><tr><th>ITEM</th><th>FEE</th><th>{{ c.registrazione.colonna_1 }}</th><th>{{ c.registrazione.colonna_2 }}</th></tr></thead>
       <tbody>
         {% for q in c.registrazione.quote %}<tr><td class="mono">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</td><td>{{ q.tipo }}</td><td class="mono">{{ q.prima }}</td><td class="mono">{{ q.dopo }}</td></tr>{% endfor %}
       </tbody>
     </table>
   </div>
   <p>{{ c.registrazione.nota }}</p>
-  <div class="pulsanti"><a class="pulsante" href="{{ c.link.registrazione }}">Vai al modulo di registrazione</a></div>
+  <div class="pulsanti"><a class="pulsante" href="{{ c.link.registrazione }}">Go to the registration form</a></div>
 </section>

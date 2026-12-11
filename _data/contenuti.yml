@@ -1,6 +1,7 @@
 # =====================================================================
-#  CONTENUTI DEL SITO — Convegno congiunto ADM · AIAS
+#  CONTENUTI DEL SITO — Joint Conference ADM · AIAS
 #  Questo è l'unico file da modificare per aggiornare testi, date e quote.
+#  I testi del sito sono in inglese: scrivili in inglese.
 #  Regole: lascia gli spazi all'inizio delle righe come sono,
 #  e tieni i testi tra virgolette "...".
 #  Su GitHub: apri questo file, clicca la matita, modifica, poi "Commit changes".
@@ -9,112 +10,112 @@
 
 # Aspetto con cui il sito si apre:
 #   "blueprint" (fondo blu, linee bianche) · "drawing" (bianco, linee nere) · "cad" (nero, linee verdi)
-# I visitatori possono cambiarlo con il pulsante "VISTA" nella barra del menu.
+# I visitatori possono cambiarlo con il pulsante "VIEW" nella barra del menu.
 tema_predefinito: "blueprint"
 
 convegno:
-  titolo: "Convegno congiunto ADM · AIAS"
-  sottotitolo: "Disegno e metodi dell'ingegneria industriale incontrano la progettazione meccanica e costruzione di macchine."
-  edizione: "[N.]"
+  titolo: "Joint Conference ADM · AIAS"
+  sottotitolo: "Design and methods in industrial engineering meet mechanical design and machine construction."
+  edizione: "2"
   luogo: "Bari"
-  sede: "[SEDE]"
-  indirizzo: "[INDIRIZZO]"
-  date: "[DATE]"
+  sede: "Polytechnic University of Bari"
+  indirizzo: "[ADDRESS]"
+  date: "[DATES]"
   email: "[EMAIL]"
-  coordinate: "41°07′ N · 16°52′ E"
+  coordinate: "41°06′ N · 16°53′ E"
 
 # Indirizzi dei moduli esterni (es. Google Form, EasyChair, Indico).
 # Finché non li hai, lascia "#".
 link:
   registrazione: "#"
   invio_sommari: "#"
-  mappa: "https://www.openstreetmap.org/search?query=Bari"
+  mappa: "https://www.openstreetmap.org/search?query=Politecnico%20di%20Bari"
 
 # Voci del menu: per rinominarle cambia solo "titolo".
 menu:
   - { numero: "01", titolo: "HOME", file: "index.html", pagina: "home" }
-  - { numero: "02", titolo: "INFO CONVEGNO", file: "info.html", pagina: "info" }
-  - { numero: "03", titolo: "PROGRAMMA", file: "programma.html", pagina: "programma" }
-  - { numero: "04", titolo: "SOMMARI", file: "sommari.html", pagina: "sommari" }
-  - { numero: "05", titolo: "SEDE", file: "sede.html", pagina: "sede" }
-  - { numero: "06", titolo: "REGISTRAZIONE", file: "registrazione.html", pagina: "registrazione" }
-  - { numero: "07", titolo: "ESPOSITORI", file: "espositori.html", pagina: "espositori" }
+  - { numero: "02", titolo: "CONFERENCE INFO", file: "info.html", pagina: "info" }
+  - { numero: "03", titolo: "PROGRAMME", file: "programma.html", pagina: "programma" }
+  - { numero: "04", titolo: "ABSTRACTS", file: "sommari.html", pagina: "sommari" }
+  - { numero: "05", titolo: "VENUE", file: "sede.html", pagina: "sede" }
+  - { numero: "06", titolo: "REGISTRATION", file: "registrazione.html", pagina: "registrazione" }
+  - { numero: "07", titolo: "EXHIBITORS", file: "espositori.html", pagina: "espositori" }
 
-# Scadenze (pagina Home e Info). evidenza: true = riga in grassetto.
+# Scadenze (pagine Home e Info). evidenza: true = riga in grassetto.
 date_importanti:
-  - { voce: "Apertura invio sommari", data: "[GG.MM.AAAA]" }
-  - { voce: "Scadenza invio sommari", data: "[GG.MM.AAAA]" }
-  - { voce: "Notifica di accettazione", data: "[GG.MM.AAAA]" }
-  - { voce: "Registrazione anticipata", data: "[GG.MM.AAAA]" }
-  - { voce: "Convegno", data: "[DATE]", evidenza: true }
+  - { voce: "Abstract submission opens", data: "[DD.MM.YYYY]" }
+  - { voce: "Abstract submission deadline", data: "[DD.MM.YYYY]" }
+  - { voce: "Notification of acceptance", data: "[DD.MM.YYYY]" }
+  - { voce: "Early registration", data: "[DD.MM.YYYY]" }
+  - { voce: "Conference", data: "[DATES]", evidenza: true }
 
 info:
   paragrafi:
-    - "Le due comunità del gruppo disciplinare IIND-03 si riuniscono in un unico convegno: ADM, Associazione nazionale Disegno e Metodi dell'ingegneria industriale (dal 1976), e AIAS, Associazione Italiana per l'Analisi delle Sollecitazioni (dal 1971)."
-    - "Dalla rappresentazione del prodotto alla verifica della sua resistenza: un solo progetto, due punti di vista."
+    - "The two communities of the Italian IIND-03 academic group meet in a single conference: ADM, the Italian Association of Design and Methods in Industrial Engineering (since 1976), and AIAS, the Italian Association for Stress Analysis (since 1971)."
+    - "From representing a product to verifying its strength: one design, two points of view."
   comitati:
-    - { ruolo: "Comitato organizzatore", nomi: "[NOMI]" }
-    - { ruolo: "Comitato scientifico", nomi: "[NOMI]" }
+    - { ruolo: "Organising Committee", nomi: "[NAMES]" }
+    - { ruolo: "Scientific Committee", nomi: "[NAMES]" }
 
 programma:
-  nota: "Programma provvisorio · il dettaglio delle sessioni sarà pubblicato entro [DATA]"
+  nota: "Provisional programme · the detailed session schedule will be published by [DATE]"
   giorni:
-    - nome: "GIORNO 1"
-      data: "[DATA]"
+    - nome: "DAY 1"
+      data: "[DATE]"
       voci:
-        - { ora: "[HH:MM]", titolo: "Registrazione e apertura" }
-        - { ora: "[HH:MM]", titolo: "Plenaria inaugurale" }
-        - { ora: "[HH:MM]", titolo: "Sessioni parallele" }
-    - nome: "GIORNO 2"
-      data: "[DATA]"
+        - { ora: "[HH:MM]", titolo: "Registration and opening" }
+        - { ora: "[HH:MM]", titolo: "Opening plenary" }
+        - { ora: "[HH:MM]", titolo: "Parallel sessions" }
+    - nome: "DAY 2"
+      data: "[DATE]"
       voci:
-        - { ora: "[HH:MM]", titolo: "Sessioni parallele" }
-        - { ora: "[HH:MM]", titolo: "Assemblee dei soci ADM e AIAS" }
-        - { ora: "[HH:MM]", titolo: "Cena sociale" }
-    - nome: "GIORNO 3"
-      data: "[DATA]"
+        - { ora: "[HH:MM]", titolo: "Parallel sessions" }
+        - { ora: "[HH:MM]", titolo: "ADM and AIAS general assemblies" }
+        - { ora: "[HH:MM]", titolo: "Social dinner" }
+    - nome: "DAY 3"
+      data: "[DATE]"
       voci:
-        - { ora: "[HH:MM]", titolo: "Sessioni parallele" }
-        - { ora: "[HH:MM]", titolo: "Premiazioni" }
-        - { ora: "[HH:MM]", titolo: "Chiusura dei lavori" }
+        - { ora: "[HH:MM]", titolo: "Parallel sessions" }
+        - { ora: "[HH:MM]", titolo: "Awards" }
+        - { ora: "[HH:MM]", titolo: "Closing session" }
 
 sommari:
-  introduzione: "Si invitano contributi su tutti i temi del disegno, dei metodi e della progettazione meccanica."
-  scadenza: "[GG.MM.AAAA]"
-  istruzioni: "Formato, lunghezza e modello del sommario: [DA DEFINIRE]"
+  introduzione: "Contributions are welcome on all topics of design methods and mechanical design."
+  scadenza: "[DD.MM.YYYY]"
+  istruzioni: "Abstract format, length and template: [TO BE DEFINED]"
   aree:
-    - { codice: "T01", nome: "Rappresentazione tecnica" }
-    - { codice: "T02", nome: "Prototipazione virtuale" }
-    - { codice: "T03", nome: "Tolleranze in progettazione" }
-    - { codice: "T04", nome: "Metodi di sviluppo prodotto" }
-    - { codice: "T05", nome: "Ottimizzazione" }
+    - { codice: "T01", nome: "Technical representation" }
+    - { codice: "T02", nome: "Virtual prototyping" }
+    - { codice: "T03", nome: "Tolerancing in design" }
+    - { codice: "T04", nome: "Product development methods" }
+    - { codice: "T05", nome: "Optimisation" }
     - { codice: "T06", nome: "Additive manufacturing" }
-    - { codice: "T07", nome: "Biomeccanica" }
-    - { codice: "T08", nome: "Materiali compositi" }
-    - { codice: "T09", nome: "Meccanica sperimentale" }
-    - { codice: "T10", nome: "Dinamica" }
-    - { codice: "T11", nome: "Modellazione" }
+    - { codice: "T07", nome: "Biomechanics" }
+    - { codice: "T08", nome: "Composite materials" }
+    - { codice: "T09", nome: "Experimental mechanics" }
+    - { codice: "T10", nome: "Dynamics" }
+    - { codice: "T11", nome: "Modelling" }
     - { codice: "T12", nome: "Circular design" }
 
 sede:
-  come_arrivare: "Come arrivare, alloggi convenzionati e informazioni pratiche: [DA DEFINIRE]"
+  come_arrivare: "Getting there, partner hotels and practical information: [TO BE DEFINED]"
   # Foto o mappa: carica un'immagine nella cartella assets/img e scrivi qui il nome, es. "assets/img/sede.jpg"
   foto: ""
 
 registrazione:
-  colonna_1: "ENTRO [GG.MM]"
-  colonna_2: "DOPO [GG.MM]"
+  colonna_1: "BY [DD.MM]"
+  colonna_2: "AFTER [DD.MM]"
   quote:
-    - { tipo: "Socio ADM o AIAS", prima: "[€]", dopo: "[€]" }
-    - { tipo: "Non socio", prima: "[€]", dopo: "[€]" }
-    - { tipo: "Dottorando", prima: "[€]", dopo: "[€]" }
-    - { tipo: "Accompagnatore", prima: "[€]", dopo: "[€]" }
-  nota: "La quota comprende: [DA DEFINIRE]"
+    - { tipo: "ADM or AIAS member", prima: "[€]", dopo: "[€]" }
+    - { tipo: "Non-member", prima: "[€]", dopo: "[€]" }
+    - { tipo: "PhD student", prima: "[€]", dopo: "[€]" }
+    - { tipo: "Accompanying person", prima: "[€]", dopo: "[€]" }
+  nota: "The fee includes: [TO BE DEFINED]"
 
 espositori:
-  introduzione: "Aziende e enti che partecipano al convegno."
-  contatto: "Contatti per spazi espositivi: [EMAIL]"
+  introduzione: "Companies and institutions taking part in the conference."
+  contatto: "Exhibition space enquiries: [EMAIL]"
   # Per aggiungere un espositore: carica il logo in assets/espositori e aggiungi una riga.
   # Finché l'elenco è vuoto ([]), il sito mostra sei spazi segnaposto.
   elenco: []
-  #  - { nome: "Nome azienda", logo: "assets/espositori/nome.png", link: "https://..." }
+  #  - { nome: "Company name", logo: "assets/espositori/name.png", link: "https://..." }

@@ -2,19 +2,19 @@
 layout: default
 pagina: sommari
 numero: "04"
-titolo: "Sommari"
-vista: "Dettaglio C"
+titolo: "Abstracts"
+vista: "Detail C"
 ---
 {% assign c = site.data.contenuti %}
 <section class="sezione">
   <p>{{ c.sommari.introduzione }}</p>
-  <span class="etichetta">Aree tematiche</span>
+  <span class="etichetta">Topics</span>
   <div class="aree">
     {% for a in c.sommari.aree %}<div><span class="mono">{{ a.codice }}</span>{{ a.nome }}</div>{% endfor %}
   </div>
   <p>{{ c.sommari.istruzioni }}</p>
   <div class="pulsanti">
-    <a class="pulsante" href="{{ c.link.invio_sommari }}">Invia il sommario</a>
-    <span class="mono">Scadenza: {{ c.sommari.scadenza }}</span>
+    <a class="pulsante" href="{{ c.link.invio_sommari }}">Submit your abstract</a>
+    <span class="mono">Deadline: {{ c.sommari.scadenza }}</span>
   </div>
 </section>

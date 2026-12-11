@@ -2,8 +2,8 @@
 layout: default
 pagina: espositori
 numero: "07"
-titolo: "Espositori"
-vista: "Componenti"
+titolo: "Exhibitors"
+vista: "Components"
 ---
 {% assign c = site.data.contenuti %}
 <section class="sezione">
@@ -12,11 +12,11 @@ vista: "Componenti"
     {% if c.espositori.elenco.size > 0 %}
       {% for e in c.espositori.elenco %}<a href="{{ e.link }}"><img src="{{ e.logo }}" alt="{{ e.nome }}"></a>{% endfor %}
     {% else %}
-      <div>Logo espositore</div><div>Logo espositore</div><div>Logo espositore</div><div>Logo espositore</div><div>Logo espositore</div><div>Logo espositore</div>
+      <div>Exhibitor logo</div><div>Exhibitor logo</div><div>Exhibitor logo</div><div>Exhibitor logo</div><div>Exhibitor logo</div><div>Exhibitor logo</div>
     {% endif %}
   </div>
   <div class="pulsanti">
-    <a class="pulsante vuoto" href="mailto:{{ c.convegno.email }}">Diventa espositore</a>
+    <a class="pulsante vuoto" href="mailto:{{ c.convegno.email }}">Become an exhibitor</a>
     <span>{{ c.espositori.contatto }}</span>
   </div>
 </section>
