@@ -1,0 +1,7 @@
+# Impostazioni di Jekyll (il motore che GitHub Pages usa per costruire il sito).
+# I contenuti si modificano in _data/contenuti.yml, non qui.
+title: "Convegno congiunto ADM · AIAS"
+lang: it
+exclude:
+  - LEGGIMI.md
+  - README.md

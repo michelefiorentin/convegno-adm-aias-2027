@@ -1,0 +1,22 @@
+---
+layout: default
+pagina: espositori
+numero: "07"
+titolo: "Espositori"
+vista: "Componenti"
+---
+{% assign c = site.data.contenuti %}
+<section class="sezione">
+  <p>{{ c.espositori.introduzione }}</p>
+  <div class="loghi">
+    {% if c.espositori.elenco.size > 0 %}
+      {% for e in c.espositori.elenco %}<a href="{{ e.link }}"><img src="{{ e.logo }}" alt="{{ e.nome }}"></a>{% endfor %}
+    {% else %}
+      <div>Logo espositore</div><div>Logo espositore</div><div>Logo espositore</div><div>Logo espositore</div><div>Logo espositore</div><div>Logo espositore</div>
+    {% endif %}
+  </div>
+  <div class="pulsanti">
+    <a class="pulsante vuoto" href="mailto:{{ c.convegno.email }}">Diventa espositore</a>
+    <span>{{ c.espositori.contatto }}</span>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+layout: default
+pagina: programma
+numero: "03"
+titolo: "Programma"
+vista: "Sezione B–B"
+---
+{% assign c = site.data.contenuti %}
+<section class="sezione">
+  <div class="giorni">
+    {% for g in c.programma.giorni %}<div class="giorno">
+      <div class="quota"><span>{{ g.nome }}</span><i></i><span>{{ g.data }}</span></div>
+      {% for v in g.voci %}<div class="voce"><span class="mono">{{ v.ora }}</span><span>{{ v.titolo }}</span></div>{% endfor %}
+    </div>{% endfor %}
+  </div>
+  <span class="etichetta">{{ c.programma.nota }}</span>
+</section>

@@ -1,0 +1,119 @@
+# =====================================================================
+#  CONTENUTI DEL SITO — Convegno congiunto ADM · AIAS
+#  Questo è l'unico file da modificare per aggiornare testi, date e quote.
+#  Regole: lascia gli spazi all'inizio delle righe come sono,
+#  e tieni i testi tra virgolette "...".
+#  Su GitHub: apri questo file, clicca la matita, modifica, poi "Commit changes".
+#  Il sito si aggiorna da solo in circa un minuto.
+# =====================================================================
+
+# Aspetto con cui il sito si apre: "chiaro" (bianco) oppure "blueprint" (fondo blu).
+# I visitatori possono cambiarlo con il pulsante "Vista" nel piè di pagina.
+tema_predefinito: "chiaro"
+
+convegno:
+  titolo: "Convegno congiunto ADM · AIAS"
+  sottotitolo: "Disegno e metodi dell'ingegneria industriale incontrano la progettazione meccanica e costruzione di macchine."
+  edizione: "[N.]"
+  luogo: "Bari"
+  sede: "[SEDE]"
+  indirizzo: "[INDIRIZZO]"
+  date: "[DATE]"
+  email: "[EMAIL]"
+  coordinate: "41°07′ N · 16°52′ E"
+
+# Indirizzi dei moduli esterni (es. Google Form, EasyChair, Indico).
+# Finché non li hai, lascia "#".
+link:
+  registrazione: "#"
+  invio_sommari: "#"
+  mappa: "https://www.openstreetmap.org/search?query=Bari"
+
+# Voci del menu: per rinominarle cambia solo "titolo".
+menu:
+  - { numero: "01", titolo: "HOME", file: "index.html", pagina: "home" }
+  - { numero: "02", titolo: "INFO CONVEGNO", file: "info.html", pagina: "info" }
+  - { numero: "03", titolo: "PROGRAMMA", file: "programma.html", pagina: "programma" }
+  - { numero: "04", titolo: "SOMMARI", file: "sommari.html", pagina: "sommari" }
+  - { numero: "05", titolo: "SEDE", file: "sede.html", pagina: "sede" }
+  - { numero: "06", titolo: "REGISTRAZIONE", file: "registrazione.html", pagina: "registrazione" }
+  - { numero: "07", titolo: "ESPOSITORI", file: "espositori.html", pagina: "espositori" }
+
+# Scadenze (pagina Home e Info). evidenza: true = riga in grassetto.
+date_importanti:
+  - { voce: "Apertura invio sommari", data: "[GG.MM.AAAA]" }
+  - { voce: "Scadenza invio sommari", data: "[GG.MM.AAAA]" }
+  - { voce: "Notifica di accettazione", data: "[GG.MM.AAAA]" }
+  - { voce: "Registrazione anticipata", data: "[GG.MM.AAAA]" }
+  - { voce: "Convegno", data: "[DATE]", evidenza: true }
+
+info:
+  paragrafi:
+    - "Le due comunità del gruppo disciplinare IIND-03 si riuniscono in un unico convegno: ADM, Associazione nazionale Disegno e Metodi dell'ingegneria industriale (dal 1976), e AIAS, Associazione Italiana per l'Analisi delle Sollecitazioni (dal 1971)."
+    - "Dalla rappresentazione del prodotto alla verifica della sua resistenza: un solo progetto, due punti di vista."
+  comitati:
+    - { ruolo: "Comitato organizzatore", nomi: "[NOMI]" }
+    - { ruolo: "Comitato scientifico", nomi: "[NOMI]" }
+
+programma:
+  nota: "Programma provvisorio · il dettaglio delle sessioni sarà pubblicato entro [DATA]"
+  giorni:
+    - nome: "GIORNO 1"
+      data: "[DATA]"
+      voci:
+        - { ora: "[HH:MM]", titolo: "Registrazione e apertura" }
+        - { ora: "[HH:MM]", titolo: "Plenaria inaugurale" }
+        - { ora: "[HH:MM]", titolo: "Sessioni parallele" }
+    - nome: "GIORNO 2"
+      data: "[DATA]"
+      voci:
+        - { ora: "[HH:MM]", titolo: "Sessioni parallele" }
+        - { ora: "[HH:MM]", titolo: "Assemblee dei soci ADM e AIAS" }
+        - { ora: "[HH:MM]", titolo: "Cena sociale" }
+    - nome: "GIORNO 3"
+      data: "[DATA]"
+      voci:
+        - { ora: "[HH:MM]", titolo: "Sessioni parallele" }
+        - { ora: "[HH:MM]", titolo: "Premiazioni" }
+        - { ora: "[HH:MM]", titolo: "Chiusura dei lavori" }
+
+sommari:
+  introduzione: "Si invitano contributi su tutti i temi del disegno, dei metodi e della progettazione meccanica."
+  scadenza: "[GG.MM.AAAA]"
+  istruzioni: "Formato, lunghezza e modello del sommario: [DA DEFINIRE]"
+  aree:
+    - { codice: "T01", nome: "Rappresentazione tecnica" }
+    - { codice: "T02", nome: "Prototipazione virtuale" }
+    - { codice: "T03", nome: "Tolleranze in progettazione" }
+    - { codice: "T04", nome: "Metodi di sviluppo prodotto" }
+    - { codice: "T05", nome: "Ottimizzazione" }
+    - { codice: "T06", nome: "Additive manufacturing" }
+    - { codice: "T07", nome: "Biomeccanica" }
+    - { codice: "T08", nome: "Materiali compositi" }
+    - { codice: "T09", nome: "Meccanica sperimentale" }
+    - { codice: "T10", nome: "Dinamica" }
+    - { codice: "T11", nome: "Modellazione" }
+    - { codice: "T12", nome: "Circular design" }
+
+sede:
+  come_arrivare: "Come arrivare, alloggi convenzionati e informazioni pratiche: [DA DEFINIRE]"
+  # Foto o mappa: carica un'immagine nella cartella assets/img e scrivi qui il nome, es. "assets/img/sede.jpg"
+  foto: ""
+
+registrazione:
+  colonna_1: "ENTRO [GG.MM]"
+  colonna_2: "DOPO [GG.MM]"
+  quote:
+    - { tipo: "Socio ADM o AIAS", prima: "[€]", dopo: "[€]" }
+    - { tipo: "Non socio", prima: "[€]", dopo: "[€]" }
+    - { tipo: "Dottorando", prima: "[€]", dopo: "[€]" }
+    - { tipo: "Accompagnatore", prima: "[€]", dopo: "[€]" }
+  nota: "La quota comprende: [DA DEFINIRE]"
+
+espositori:
+  introduzione: "Aziende e enti che partecipano al convegno."
+  contatto: "Contatti per spazi espositivi: [EMAIL]"
+  # Per aggiungere un espositore: carica il logo in assets/espositori e aggiungi una riga.
+  # Finché l'elenco è vuoto ([]), il sito mostra sei spazi segnaposto.
+  elenco: []
+  #  - { nome: "Nome azienda", logo: "assets/espositori/nome.png", link: "https://..." }

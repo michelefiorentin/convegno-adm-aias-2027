@@ -1,0 +1,18 @@
+---
+layout: default
+pagina: sede
+numero: "05"
+titolo: "Sede"
+vista: "Pianta"
+---
+{% assign c = site.data.contenuti %}
+<section class="tavola-sede" style="margin-top:24px;border-top:var(--thick)">
+  <div>
+    <div style="font-size:28px;font-weight:600">{{ c.convegno.luogo }}</div>
+    <p style="margin:0">{{ c.convegno.sede }}<br>{{ c.convegno.indirizzo }}</p>
+    <span class="mono" style="color:var(--grey)">{{ c.convegno.coordinate }}</span>
+    <p style="margin:0">{{ c.sede.come_arrivare }}</p>
+    <div class="pulsanti"><a class="pulsante vuoto" href="{{ c.link.mappa }}">Apri la mappa</a></div>
+  </div>
+  {% if c.sede.foto != "" %}<div class="immagine" style="background-image:url('{{ c.sede.foto }}')" role="img" aria-label="{{ c.convegno.sede }}"></div>{% else %}<div class="immagine">Foto o mappa della sede</div>{% endif %}
+</section>
