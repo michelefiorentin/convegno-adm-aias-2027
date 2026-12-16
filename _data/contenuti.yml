@@ -9,9 +9,9 @@
 # =====================================================================
 
 # Aspetto con cui il sito si apre:
-#   "blueprint" (fondo blu, linee bianche) · "drawing" (bianco, linee nere) · "cad" (nero, linee verdi)
+#   "heatmap" (bianco, mappa di tensione che segue il mouse) · "blueprint" (fondo blu, linee bianche) · "drawing" (bianco, linee nere) · "cad" (nero, linee verdi)
 # I visitatori possono cambiarlo con il pulsante "VIEW" nella barra del menu.
-tema_predefinito: "blueprint"
+tema_predefinito: "heatmap"
 
 convegno:
   titolo: "Joint Conference ADM · AIAS"

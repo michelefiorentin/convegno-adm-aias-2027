@@ -43,7 +43,8 @@ una croce rossa indica quasi sempre una virgoletta o uno spazio mancante nel fil
 Il sito ha tre aspetti, che i visitatori cambiano con il pulsante **VISTA** nella barra del menu
 (la scelta viene ricordata): **Blueprint** (fondo blu), **Drawing** (bianco), **CAD** (nero e verde),
 **Heatmap** (bianco con mappa di tensione stile FEM nella home, che si accende dove passa il mouse; codice in `assets/heatmap.js`).
-Quello con cui il sito si apre si sceglie in `contenuti.yml` alla voce `tema_predefinito`.
+In tutte le viste la mesh della home si piega attorno a un foro che segue il mouse; solo in Heatmap compare anche la mappa colorata.
+Il sito si apre in **Heatmap**; quello iniziale si sceglie in `contenuti.yml` alla voce `tema_predefinito`.
 
 ## 4. Immagini
 

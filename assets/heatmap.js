@@ -1,6 +1,7 @@
 /* ==========================================================
-   Vista "Heatmap": mappa di tensione stile FEM nell'area .hero
-   che segue il mouse (o il dito). Attiva solo con data-tema="heatmap".
+   Area .hero interattiva: la mesh si piega attorno a un foro che segue
+   il mouse (o il dito) in tutte le viste. Con data-tema="heatmap" sotto
+   la mesh compare anche la mappa di tensione stile FEM.
    ========================================================== */
 (function () {
   var hero = document.querySelector(".hero");
@@ -32,6 +33,7 @@
   var foro = document.createElementNS(NS, "circle");
   reticolo.appendChild(linee); reticolo.appendChild(foro);
   hero.insertBefore(reticolo, tela.nextSibling);
+  hero.classList.add("mesh-viva");   /* nasconde la mesh fissa: senza JS resta quella */
 
   var ctx = tela.getContext("2d");
   var PASSO = 4;                       /* 1 pixel di calcolo ogni 4 pixel schermo */
@@ -57,7 +59,7 @@
 
   var w = 0, hh = 0, cw = 0, ch = 0, img = null;
   var cursore = { x: -1, y: -1, tx: -1, ty: -1, forza: 0, obiettivo: 0 };
-  var attivo = false, ciclo = 0, t0 = performance.now();
+  var caldo = false, ciclo = 0, t0 = performance.now();
   var fermo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function misura() {
@@ -66,7 +68,6 @@
     cw = Math.max(1, Math.ceil(w / PASSO)); ch = Math.max(1, Math.ceil(hh / PASSO));
     tela.width = cw; tela.height = ch;
     img = ctx.createImageData(cw, ch);
-    reticolo.setAttribute("viewBox", "0 0 " + w + " " + hh);
     ultimo = "";
   }
 
@@ -108,7 +109,7 @@
   }
 
   var MAGLIA = 56;   /* lato della maglia in pixel */
-  var CAMPIONE = 8;  /* passo di campionamento lungo le linee, per piegarle */
+  var CAMPIONE = 5;  /* passo di campionamento lungo le linee, per piegarle */
 
   /* Sposta un punto lontano dal cursore: il centro finisce sul bordo del foro e le
      maglie vicine si addensano, come un infittimento attorno a un intaglio */
@@ -120,13 +121,25 @@
     var k = (d + spinta) / d;
     return [cursore.x + dx * k, cursore.y + dy * k];
   }
+  /* distanza del centro del foro dal tratto a–b */
+  function distanzaTratto(a, b) {
+    var vx = b[0] - a[0], vy = b[1] - a[1], l2 = vx * vx + vy * vy;
+    var t = l2 ? ((cursore.x - a[0]) * vx + (cursore.y - a[1]) * vy) / l2 : 0;
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    var dx = a[0] + vx * t - cursore.x, dy = a[1] + vy * t - cursore.y;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
   function f1(n) { return Math.round(n * 10) / 10; }
   function segmento(out, x0, y0, x1, y1, r) {
     var lung = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
     var n = r < .5 ? 1 : Math.max(1, Math.ceil(lung / CAMPIONE));
+    var prec = null;
     for (var i = 0; i <= n; i++) {
       var p = deforma(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, r);
-      out.push((i ? "L" : "M") + f1(p[0]) + " " + f1(p[1]));
+      /* se il tratto attraverserebbe il foro, la linea si interrompe sul bordo */
+      var salta = !prec || (r >= .5 && distanzaTratto(prec, p) < r * .97);
+      out.push((salta ? "M" : "L") + f1(p[0]) + " " + f1(p[1]));
+      prec = p;
     }
   }
   var ultimo = "";
@@ -160,7 +173,6 @@
   }
 
   function passo(ora) {
-    if (!attivo) { ciclo = 0; return; }
     var k = fermo ? 1 : .18;
     if (cursore.tx >= 0) {
       if (cursore.x < 0) { cursore.x = cursore.tx; cursore.y = cursore.ty; }
@@ -169,9 +181,8 @@
     }
     cursore.forza += (cursore.obiettivo - cursore.forza) * (fermo ? 1 : .08);
     var t = fermo ? 0 : ora - t0;
-    disegna(t);
+    if (caldo) { disegna(t); aggiornaSonda(t); }
     disegnaMesh();
-    aggiornaSonda(t);
     ciclo = requestAnimationFrame(passo);
   }
 
@@ -185,12 +196,14 @@
   hero.addEventListener("pointerleave", function () { cursore.obiettivo = 0; });
 
   function controllaTema() {
-    var ora = h.getAttribute("data-tema") === "heatmap";
-    if (ora === attivo) return;
-    attivo = ora;
-    if (attivo) { misura(); if (!ciclo) ciclo = requestAnimationFrame(passo); }
+    caldo = h.getAttribute("data-tema") === "heatmap";
+    if (!caldo) sonda.style.opacity = 0;
   }
   new MutationObserver(controllaTema).observe(h, { attributes: true, attributeFilter: ["data-tema"] });
-  window.addEventListener("resize", function () { if (attivo) misura(); });
+  /* il riquadro cambia altezza anche senza resize della finestra (es. quando arriva il font del titolo) */
+  if (window.ResizeObserver) new ResizeObserver(misura).observe(hero);
+  else window.addEventListener("resize", misura);
   controllaTema();
+  misura();
+  ciclo = requestAnimationFrame(passo);
 })();
