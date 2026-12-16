@@ -41,7 +41,8 @@ una croce rossa indica quasi sempre una virgoletta o uno spazio mancante nel fil
 ## 3. Temi
 
 Il sito ha tre aspetti, che i visitatori cambiano con il pulsante **VISTA** nella barra del menu
-(la scelta viene ricordata): **Blueprint** (fondo blu), **Drawing** (bianco), **CAD** (nero e verde).
+(la scelta viene ricordata): **Blueprint** (fondo blu), **Drawing** (bianco), **CAD** (nero e verde),
+**Heatmap** (bianco con mappa di tensione stile FEM nella home, che si accende dove passa il mouse; codice in `assets/heatmap.js`).
 Quello con cui il sito si apre si sceglie in `contenuti.yml` alla voce `tema_predefinito`.
 
 ## 4. Immagini

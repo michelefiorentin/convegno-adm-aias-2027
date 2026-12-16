@@ -13,7 +13,7 @@
 <script>
   /* Tema: quello scelto dal visitatore, altrimenti quello predefinito in contenuti.yml */
   (function () {
-    var temi = ["blueprint", "drawing", "cad"];
+    var temi = ["blueprint", "drawing", "cad", "heatmap"];
     var t = "{{ c.tema_predefinito | default: 'blueprint' }}";
     try { var s = localStorage.getItem("tema"); if (temi.indexOf(s) > -1) t = s; } catch (e) {}
     if (temi.indexOf(t) < 0) t = "blueprint";
@@ -56,7 +56,7 @@
         <nav class="menu" id="menu" aria-label="Main menu">
           {% for voce in c.menu %}<a href="{{ voce.file }}"{% if voce.pagina == page.pagina %} class="attiva" aria-current="page"{% endif %}><span class="numero">{{ voce.numero }}</span><span>{{ voce.titolo }}</span></a>{% endfor %}
         </nav>
-        <button class="tema" type="button" id="tema" title="Change theme: Blueprint, Drawing, CAD"><span class="numero">VIEW ↻</span><span id="tema-nome">Blueprint</span></button>
+        <button class="tema" type="button" id="tema" title="Change theme: Blueprint, Drawing, CAD, Heatmap"><span class="numero">VIEW ↻</span><span id="tema-nome">Blueprint</span></button>
       </div>
     </header>
 
@@ -81,7 +81,7 @@
 </div>
 <script>
   (function () {
-    var temi = ["blueprint", "drawing", "cad"], nomi = { blueprint: "Blueprint", drawing: "Drawing", cad: "CAD" };
+    var temi = ["blueprint", "drawing", "cad", "heatmap"], nomi = { blueprint: "Blueprint", drawing: "Drawing", cad: "CAD", heatmap: "Heatmap" };
     var h = document.documentElement, b = document.getElementById("tema"), n = document.getElementById("tema-nome");
     function etichetta() { n.textContent = nomi[h.getAttribute("data-tema")] || "Blueprint"; }
     etichetta();
@@ -98,5 +98,6 @@
     });
   })();
 </script>
+<script src="assets/heatmap.js?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

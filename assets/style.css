@@ -173,3 +173,26 @@ td.mono { font-family: var(--mono); }
   .intestazione, .sezione, .hero, .tavola-sede > div:first-child { padding-left: 20px; padding-right: 20px; }
   h1 { font-size: 34px; }
 }
+
+/* ---------- vista Heatmap: foglio bianco, linee blu notte, mappa di tensione nell'area hero ---------- */
+html[data-tema="heatmap"] {
+  --ink: #1B2B5E;
+  --grey: #56618A;
+  --paper: #FFFFFF;
+  --tint: #F1F4FA;
+  --hatch: #C9D3E8;
+  --grid: #EEF1F8;
+  --num-on: #8E9BBE;
+  --mesh: #1B2B5E;
+}
+.hero canvas.heatmap, .hero .sonda, .hero .legenda { display: none; }
+html[data-tema="heatmap"] .hero { cursor: crosshair; touch-action: pan-y; }
+html[data-tema="heatmap"] .hero canvas.heatmap { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.18) 0, rgba(0,0,0,.45) 40%, #000 72%);
+          mask-image: linear-gradient(to right, rgba(0,0,0,.18) 0, rgba(0,0,0,.45) 40%, #000 72%); }
+html[data-tema="heatmap"] .hero .mesh { opacity: .45; }
+html[data-tema="heatmap"] .hero .sonda { display: block; position: absolute; z-index: 2; left: 0; top: 0; pointer-events: none; padding: 4px 8px; background: var(--paper); border: var(--thin); font: 12px var(--mono); white-space: nowrap; opacity: 0; transition: opacity .2s; }
+html[data-tema="heatmap"] .hero .legenda { display: flex; flex-direction: column; gap: 4px; position: absolute; right: 24px; bottom: 20px; width: 220px; padding: 8px 10px; background: var(--paper); border: var(--thin); pointer-events: none; }
+.hero .legenda i { display: block; height: 10px; border: var(--thin); background: linear-gradient(to right, #2546BE, #2896E6, #3CD2C8, #96E150, #F5E13C, #F58C28, #DC2828); }
+.hero .legenda .mono { display: flex; justify-content: space-between; font-size: 11px; color: var(--grey); }
+@media (max-width: 640px) { html[data-tema="heatmap"] .hero .legenda { right: 12px; bottom: 12px; width: 160px; } }
