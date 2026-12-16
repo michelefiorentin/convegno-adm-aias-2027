@@ -190,7 +190,12 @@ html[data-tema="heatmap"] .hero { cursor: crosshair; touch-action: pan-y; }
 html[data-tema="heatmap"] .hero canvas.heatmap { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
   -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.18) 0, rgba(0,0,0,.45) 40%, #000 72%);
           mask-image: linear-gradient(to right, rgba(0,0,0,.18) 0, rgba(0,0,0,.45) 40%, #000 72%); }
-html[data-tema="heatmap"] .hero .mesh { opacity: .45; }
+html[data-tema="heatmap"] .hero .mesh { display: none; }
+.hero svg.reticolo { display: none; }
+html[data-tema="heatmap"] .hero svg.reticolo { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: var(--ink); stroke-width: 1; opacity: .4;
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.35) 0, rgba(0,0,0,.6) 45%, #000 75%);
+          mask-image: linear-gradient(to right, rgba(0,0,0,.35) 0, rgba(0,0,0,.6) 45%, #000 75%); }
+html[data-tema="heatmap"] .hero svg.reticolo circle { stroke-width: 2; }
 html[data-tema="heatmap"] .hero .sonda { display: block; position: absolute; z-index: 2; left: 0; top: 0; pointer-events: none; padding: 4px 8px; background: var(--paper); border: var(--thin); font: 12px var(--mono); white-space: nowrap; opacity: 0; transition: opacity .2s; }
 html[data-tema="heatmap"] .hero .legenda { display: flex; flex-direction: column; gap: 4px; position: absolute; right: 24px; bottom: 20px; width: 220px; padding: 8px 10px; background: var(--paper); border: var(--thin); pointer-events: none; }
 .hero .legenda i { display: block; height: 10px; border: var(--thin); background: linear-gradient(to right, #2546BE, #2896E6, #3CD2C8, #96E150, #F5E13C, #F58C28, #DC2828); }

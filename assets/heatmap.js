@@ -23,6 +23,16 @@
   legenda.innerHTML = '<span class="etichetta">Von Mises · MPa</span><i></i><span class="mono"><span>0</span><span>100</span><span>200</span></span>';
   hero.appendChild(legenda);
 
+  /* Mesh dinamica: griglia con diagonali che si deforma attorno a un foro sotto il cursore */
+  var NS = "http://www.w3.org/2000/svg";
+  var reticolo = document.createElementNS(NS, "svg");
+  reticolo.setAttribute("class", "reticolo");
+  reticolo.setAttribute("aria-hidden", "true");
+  var linee = document.createElementNS(NS, "path");
+  var foro = document.createElementNS(NS, "circle");
+  reticolo.appendChild(linee); reticolo.appendChild(foro);
+  hero.insertBefore(reticolo, tela.nextSibling);
+
   var ctx = tela.getContext("2d");
   var PASSO = 4;                       /* 1 pixel di calcolo ogni 4 pixel schermo */
   var MAX_MPA = 200;
@@ -56,6 +66,8 @@
     cw = Math.max(1, Math.ceil(w / PASSO)); ch = Math.max(1, Math.ceil(hh / PASSO));
     tela.width = cw; tela.height = ch;
     img = ctx.createImageData(cw, ch);
+    reticolo.setAttribute("viewBox", "0 0 " + w + " " + hh);
+    ultimo = "";
   }
 
   /* Valore del campo (0..1) in un punto in pixel schermo */
@@ -95,6 +107,47 @@
     ctx.putImageData(img, 0, 0);
   }
 
+  var MAGLIA = 56;   /* lato della maglia in pixel */
+  var CAMPIONE = 8;  /* passo di campionamento lungo le linee, per piegarle */
+
+  /* Sposta un punto lontano dal cursore: il centro finisce sul bordo del foro e le
+     maglie vicine si addensano, come un infittimento attorno a un intaglio */
+  function deforma(x, y, r) {
+    if (r < .5) return [x, y];
+    var dx = x - cursore.x, dy = y - cursore.y, d = Math.sqrt(dx * dx + dy * dy);
+    var L = r * 1.7, spinta = r * Math.exp(-d / L);
+    if (d < 1e-3) return [cursore.x + r, cursore.y];
+    var k = (d + spinta) / d;
+    return [cursore.x + dx * k, cursore.y + dy * k];
+  }
+  function f1(n) { return Math.round(n * 10) / 10; }
+  function segmento(out, x0, y0, x1, y1, r) {
+    var lung = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+    var n = r < .5 ? 1 : Math.max(1, Math.ceil(lung / CAMPIONE));
+    for (var i = 0; i <= n; i++) {
+      var p = deforma(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, r);
+      out.push((i ? "L" : "M") + f1(p[0]) + " " + f1(p[1]));
+    }
+  }
+  var ultimo = "";
+  function disegnaMesh() {
+    var r = Math.min(w, hh) * .12 * cursore.forza;
+    var chiave = f1(cursore.x) + "," + f1(cursore.y) + "," + f1(r) + "," + w + "," + hh;
+    if (chiave === ultimo) return;
+    ultimo = chiave;
+    var out = [], ox = (w % MAGLIA) - MAGLIA, oy = ((hh / 2) % MAGLIA) - MAGLIA;
+    var nx = Math.ceil((w - ox) / MAGLIA) + 1, ny = Math.ceil((hh - oy) / MAGLIA) + 1;
+    for (var j = 0; j <= ny; j++) segmento(out, ox, oy + j * MAGLIA, ox + nx * MAGLIA, oy + j * MAGLIA, r);
+    for (var i = 0; i <= nx; i++) segmento(out, ox + i * MAGLIA, oy, ox + i * MAGLIA, oy + ny * MAGLIA, r);
+    for (i = 0; i < nx; i++) for (j = 0; j < ny; j++) {
+      var x = ox + i * MAGLIA, y = oy + j * MAGLIA;
+      if ((i + j) % 2) segmento(out, x, y, x + MAGLIA, y + MAGLIA, r);
+      else segmento(out, x + MAGLIA, y, x, y + MAGLIA, r);
+    }
+    linee.setAttribute("d", out.join(""));
+    foro.setAttribute("cx", f1(cursore.x)); foro.setAttribute("cy", f1(cursore.y)); foro.setAttribute("r", f1(r));
+  }
+
   function aggiornaSonda(t) {
     if (cursore.forza < .05 || cursore.tx < 0) { sonda.style.opacity = 0; return; }
     var v = campo(cursore.tx, cursore.ty, t);
@@ -117,6 +170,7 @@
     cursore.forza += (cursore.obiettivo - cursore.forza) * (fermo ? 1 : .08);
     var t = fermo ? 0 : ora - t0;
     disegna(t);
+    disegnaMesh();
     aggiornaSonda(t);
     ciclo = requestAnimationFrame(passo);
   }
